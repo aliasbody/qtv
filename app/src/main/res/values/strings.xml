@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Every text the app shows. This file is the default (English); values-pt/strings.xml is the Portuguese
+    translation, picked automatically on a device set to Portuguese. To add a language, copy this file into
+    values-<code>/ (values-es, values-fr…) and translate the text, keeping the names and the %1$s placeholders.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" translatable="false">Q TV</string>
+
+    <!-- Main screen -->
+    <string name="live">Live</string>
+    <string name="movies">Movies</string>
+    <string name="series">Series</string>
+    <string name="refresh">Refresh</string>
+    <string name="settings">Settings</string>
+    <string name="search">Search…</string>
+    <string name="favourites">★ Favourites</string>
+    <string name="all">All</string>
+    <string name="favourite">Favourite</string>
+    <string name="no_profile">No profile yet. Open Settings to add a server and a profile.</string>
+    <string name="empty">Nothing in this category.</string>
+    <string name="fav_hint">Tap a channel\'s star to put it here.</string>
+    <string name="updating">Updating…</string>
+    <string name="update_failed">Failed</string>
+    <string name="no_data">No data: %1$s</string>
+    <string name="old_list">Showing the old list: %1$s</string>
+    <string name="error_prefix">Error: %1$s</string>
+    <string name="added_favourite">Added to favourites</string>
+    <string name="removed_favourite">Removed from favourites</string>
+
+    <!-- Errors (Errors.java) -->
+    <string name="err_unknown_host">server not found</string>
+    <string name="err_timeout">the server did not answer</string>
+    <string name="err_connect">no connection to the server</string>
+    <string name="err_http">the server answered HTTP %1$d</string>
+    <string name="err_not_json">the server answered with a web page instead of the list</string>
+    <string name="err_login">username or password refused</string>
+    <string name="err_agents">the server refused every client identity:%1$s</string>
+
+    <!-- Player -->
+    <string name="back">Back</string>
+    <string name="play_failed">Could not play\n\n%1$s\n\nTap to try again</string>
+    <string name="http_on">HTTP %1$d on %2$s</string>
+    <string name="no_connection_to">no connection to %1$s</string>
+    <string name="video_unsupported">This device cannot show this video\n(%1$s).\nThe sound keeps playing.</string>
+
+    <!-- Series -->
+    <string name="season">Season %1$d</string>
+    <string name="episode">Episode %1$d</string>
+    <string name="episode_title">%1$s · S%2$d E%3$d</string>
+    <string name="episode_row">%1$d.  %2$s</string>
+    <string name="no_episodes">No episodes.</string>
+    <string name="tap_retry">%1$s\n\nTap to try again</string>
+
+    <!-- Settings -->
+    <string name="profiles">Profiles</string>
+    <string name="servers">Servers</string>
+    <string name="options">Options</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="test">Test</string>
+    <string name="test_all">Test all</string>
+    <string name="new_profile_action">+  New profile</string>
+    <string name="add_server_action">+  Add server</string>
+    <string name="delete_profile_q">Delete the profile %1$s?</string>
+    <string name="delete_server_q">Delete the server %1$s?</string>
+    <string name="live_format">Live channel format</string>
+    <string name="live_format_ts">TS (starts faster)</string>
+    <string name="live_format_hls">HLS / m3u8</string>
+    <string name="user_agent" translatable="false">User-Agent</string>
+    <string name="clear_lists">Clear saved lists</string>
+    <string name="clear_lists_sub">Everything is downloaded again next time</string>
+    <string name="lists_cleared">Lists cleared</string>
+    <string name="testing">testing…</string>
+    <string name="no_answer">no answer</string>
+    <string name="ms">%1$d ms</string>
+    <string name="server_name_hint">Name (e.g. Server 1)</string>
+    <string name="server_url_hint">Address (e.g. http://example.com:8080)</string>
+    <string name="edit_server">Edit server</string>
+    <string name="new_server">New server</string>
+    <string name="missing_url">The address is missing</string>
+    <string name="profile_name_hint">Profile name (e.g. Home)</string>
+    <string name="server">Server</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="show_password">Show password</string>
+    <string name="test_connection">Test connection</string>
+    <string name="ua_adjusted">User-Agent changed to: %1$s</string>
+    <string name="login_refused">Refused: wrong username or password</string>
+    <string name="login_ok">OK · %1$s</string>
+    <string name="status_active">active</string>
+    <string name="valid_until"> · valid until %1$s</string>
+    <!-- "1/2": in use out of allowed, so not a plural. -->
+    <string name="connections" tools:ignore="PluralsCandidate"> · %1$d/%2$d connections</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="new_profile">New profile</string>
+    <string name="missing_user">The username is missing</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+</resources>

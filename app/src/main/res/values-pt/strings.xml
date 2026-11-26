@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Portuguese (Portugal). Same names as values/strings.xml; see the note at the top of that file. -->
+<resources>
+    <string name="live">Diretos</string>
+    <string name="movies">Filmes</string>
+    <string name="series">Séries</string>
+    <string name="refresh">Atualizar</string>
+    <string name="settings">Definições</string>
+    <string name="search">Procurar…</string>
+    <string name="favourites">★ Favoritos</string>
+    <string name="all">Todos</string>
+    <string name="favourite">Favorito</string>
+    <string name="no_profile">Sem perfil. Abra Definições para adicionar um servidor e um perfil.</string>
+    <string name="empty">Nada nesta categoria.</string>
+    <string name="fav_hint">Toque na estrela de um canal para o pôr aqui.</string>
+    <string name="updating">A atualizar…</string>
+    <string name="update_failed">Falhou</string>
+    <string name="no_data">Sem dados: %1$s</string>
+    <string name="old_list">Lista antiga: %1$s</string>
+    <string name="error_prefix">Erro: %1$s</string>
+    <string name="added_favourite">Adicionado aos favoritos</string>
+    <string name="removed_favourite">Removido dos favoritos</string>
+
+    <string name="err_unknown_host">servidor não encontrado</string>
+    <string name="err_timeout">o servidor não respondeu</string>
+    <string name="err_connect">sem ligação ao servidor</string>
+    <string name="err_http">o servidor respondeu HTTP %1$d</string>
+    <string name="err_not_json">o servidor respondeu com uma página web em vez da lista</string>
+    <string name="err_login">utilizador ou palavra-passe recusados</string>
+    <string name="err_agents">o servidor recusou todos os clientes:%1$s</string>
+
+    <string name="back">Voltar</string>
+    <string name="play_failed">Não foi possível reproduzir\n\n%1$s\n\nToque para tentar de novo</string>
+    <string name="http_on">HTTP %1$d em %2$s</string>
+    <string name="no_connection_to">sem ligação a %1$s</string>
+    <string name="video_unsupported">Este dispositivo não consegue mostrar este vídeo\n(%1$s).\nO som continua.</string>
+
+    <string name="season">Temporada %1$d</string>
+    <string name="episode">Episódio %1$d</string>
+    <string name="episode_title">%1$s · T%2$d E%3$d</string>
+    <string name="episode_row">%1$d.  %2$s</string>
+    <string name="no_episodes">Sem episódios.</string>
+    <string name="tap_retry">%1$s\n\nToque para tentar de novo</string>
+
+    <string name="profiles">Perfis</string>
+    <string name="servers">Servidores</string>
+    <string name="options">Opções</string>
+    <string name="edit">Editar</string>
+    <string name="delete">Apagar</string>
+    <string name="test">Testar</string>
+    <string name="test_all">Testar todos</string>
+    <string name="new_profile_action">+  Novo perfil</string>
+    <string name="add_server_action">+  Adicionar servidor</string>
+    <string name="delete_profile_q">Apagar o perfil %1$s?</string>
+    <string name="delete_server_q">Apagar o servidor %1$s?</string>
+    <string name="live_format">Formato dos canais diretos</string>
+    <string name="live_format_ts">TS (arranca mais depressa)</string>
+    <string name="live_format_hls">HLS / m3u8</string>
+    <string name="clear_lists">Limpar listas guardadas</string>
+    <string name="clear_lists_sub">Volta a descarregar tudo na próxima abertura</string>
+    <string name="lists_cleared">Listas apagadas</string>
+    <string name="testing">a testar…</string>
+    <string name="no_answer">sem resposta</string>
+    <string name="ms">%1$d ms</string>
+    <string name="server_name_hint">Nome (ex.: Servidor 1)</string>
+    <string name="server_url_hint">Endereço (ex.: http://exemplo.com:8080)</string>
+    <string name="edit_server">Editar servidor</string>
+    <string name="new_server">Novo servidor</string>
+    <string name="missing_url">Falta o endereço</string>
+    <string name="profile_name_hint">Nome do perfil (ex.: Casa)</string>
+    <string name="server">Servidor</string>
+    <string name="username">Utilizador</string>
+    <string name="password">Palavra-passe</string>
+    <string name="show_password">Mostrar palavra-passe</string>
+    <string name="test_connection">Testar ligação</string>
+    <string name="ua_adjusted">User-Agent ajustado para: %1$s</string>
+    <string name="login_refused">Recusado: utilizador ou palavra-passe errados</string>
+    <string name="login_ok">OK · %1$s</string>
+    <string name="status_active">ativo</string>
+    <string name="valid_until"> · válido até %1$s</string>
+    <string name="connections"> · %1$d/%2$d ligações</string>
+    <string name="edit_profile">Editar perfil</string>
+    <string name="new_profile">Novo perfil</string>
+    <string name="missing_user">Falta o utilizador</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="yes">Sim</string>
+    <string name="no">Não</string>
+</resources>
