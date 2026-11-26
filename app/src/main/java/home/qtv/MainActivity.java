@@ -71,6 +71,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_main);
+        SystemBars.pad(((android.view.ViewGroup) findViewById(android.R.id.content)).getChildAt(0));
         store = new Store(this);
         ui = getSharedPreferences("ui", MODE_PRIVATE);
         profileName = findViewById(R.id.profileName);

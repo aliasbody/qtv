@@ -109,6 +109,7 @@ All code is in `app/src/main/java/home/qtv/`, one package, no DI, no ViewModels.
 | `SeriesActivity` | ~140 | One series: seasons left, episodes right. Builds the episode queue for the player. |
 | `PlayerActivity` | ~350 | Full-screen ExoPlayer: queue, zapping, fallbacks (other live format, other servers, reconnects), error box, unsupported-video notice, OSD. |
 | `SettingsActivity` | ~390 | Profiles, servers, options. Built in code (no XML layout), rebuilt after each change. |
+| `SystemBars` | ~40 | `pad(root)`: adds the status bar, navigation bar and cutout sizes to a screen's root padding. Needed from Android 15, where apps targeting API 35+ are drawn edge to edge under transparent bars; on older Android the insets are zero and nothing changes. Used by the main screen, the series screen and Settings; the player is full screen. |
 | `FourCcFix` | ~150 | A Media3 `ExtractorsFactory` wrapper that names the codec of `video/x-unknown` tracks (old XviD/DivX MKV rips) from the first frame. |
 
 How they connect:
@@ -691,3 +692,5 @@ Newest last. One line per change: what changed, and which sections of this file 
   the general Xtream Codes API with made-up samples in every panel variant (15 tests). Sections 2 and 4.
 - Targets Android 16 (`compileSdk`/`targetSdk` 36, `minSdk` still 26): Android Gradle plugin 9.2.1, Gradle 9.4.1.
   Unit tests run as `testDebugUnitTest` (the plugin no longer creates release unit tests). Section 2.
+- Edge to edge: new `SystemBars.pad` keeps the main screen, series and Settings clear of the system bars on Android
+  15+ (no change on older versions). Section 3.

@@ -68,8 +68,8 @@ The app works as it is; these are what a Play release still needs.
    alignment, which Play is phasing out for native code. When Play requires it, move to a 16 KB-aligned decoder build
    with its matching Media3 version, and retest playback, in particular `FourCcFix`, which wraps Media3's extractor
    interfaces.
-5. **Edge to edge.** With `targetSdk 35`, Android draws apps under the status and navigation bars. The main screen and
-   Settings will need window-inset padding (the player is already full screen).
+5. **Edge to edge.** Done: from Android 15, apps are drawn under transparent system bars; `SystemBars.pad` keeps the
+   main screen, the series screen and Settings clear of them (the player is full screen).
 6. **Signing.** Release builds are signed with the debug key for now (`signingConfig signingConfigs.debug`). Create an
    upload key, add a `signingConfigs.release` (keystore outside the repository), and enrol in Play App Signing.
    Upload an `.aab` (`./gradlew bundleRelease`), not the APK.

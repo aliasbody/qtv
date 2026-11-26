@@ -37,6 +37,7 @@ public class SeriesActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_series);
+        SystemBars.pad(((android.view.ViewGroup) findViewById(android.R.id.content)).getChildAt(0));
         store = new Store(this);
         profile = store.active();
         if (profile == null) { finish(); return; }

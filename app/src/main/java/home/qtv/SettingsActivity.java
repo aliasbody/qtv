@@ -58,6 +58,7 @@ public class SettingsActivity extends Activity {
         root.setPadding(pad, pad, pad, pad);
         scroll.addView(root);
         setContentView(scroll);
+        SystemBars.pad(scroll);
         build();
         if (store.servers().isEmpty()) editServer(-1);
     }
