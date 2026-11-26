@@ -20,7 +20,7 @@ your agreement. [AGENTS.md](AGENTS.md) has the exact steps, if you prefer to run
 Requirements: JDK 17 and the Android SDK (platform 34, build-tools 34+).
 
 ```bash
-./gradlew testReleaseUnitTest lintRelease installRelease
+./gradlew testDebugUnitTest lintRelease installRelease
 ```
 
 The APK is about 4 MB, mostly the FFmpeg audio and video decoders for 32- and 64-bit ARM.
@@ -62,27 +62,29 @@ The app works as it is; these are what a Play release still needs.
    match. It can never change after the first upload.
 2. **Name and icon.** "Q TV" and the placeholder icon (`res/drawable/ic_fg.xml` on `@color/accent`) should become
    your own. Check that the name does not collide with an existing app or trademark.
-3. **Target SDK.** Google Play requires a recent `targetSdk` (API 35 for new apps in 2025–2026; check the current
-   rule). That means: Android Gradle plugin 8.7 or later (`build.gradle`), `compileSdk 35`+, and Media3 1.5+ with the
-   matching FFmpeg decoder (`org.jellyfin.media3:media3-ffmpeg-decoder:1.5.0+1`). Retest playback after upgrading,
-   in particular `FourCcFix`, which wraps Media3's extractor interfaces.
-4. **Edge to edge.** With `targetSdk 35`, Android draws apps under the status and navigation bars. The main screen and
+3. **Target SDK.** Done: `targetSdk 36` (Android 16, Play's rule for new apps and updates since August 2026), still
+   running from Android 8.0 (`minSdk 26`). Google raises the rule every year; check it before each release.
+4. **16 KB memory pages.** The FFmpeg decoder (`org.jellyfin.media3:media3-ffmpeg-decoder:1.3.1+2`) is built with 4 KB
+   alignment, which Play is phasing out for native code. When Play requires it, move to a 16 KB-aligned decoder build
+   with its matching Media3 version, and retest playback, in particular `FourCcFix`, which wraps Media3's extractor
+   interfaces.
+5. **Edge to edge.** With `targetSdk 35`, Android draws apps under the status and navigation bars. The main screen and
    Settings will need window-inset padding (the player is already full screen).
-5. **Signing.** Release builds are signed with the debug key for now (`signingConfig signingConfigs.debug`). Create an
+6. **Signing.** Release builds are signed with the debug key for now (`signingConfig signingConfigs.debug`). Create an
    upload key, add a `signingConfigs.release` (keystore outside the repository), and enrol in Play App Signing.
    Upload an `.aab` (`./gradlew bundleRelease`), not the APK.
-6. **Passwords.** Profiles, passwords included, are stored in the app's private preferences (excluded from backups by
+7. **Passwords.** Profiles, passwords included, are stored in the app's private preferences (excluded from backups by
    `res/xml/*_rules.xml`). For a public app, consider Jetpack Security (`EncryptedSharedPreferences`).
-7. **Store policy.** Google reviews IPTV players closely. The listing and the app must make clear that the app plays
+8. **Store policy.** Google reviews IPTV players closely. The listing and the app must make clear that the app plays
    the user's own subscription and ships no channels, links or servers. Do not include any provider's addresses. A
    privacy policy URL is required (the app collects nothing, but it sends the user's login to the server they enter).
-8. **Cleartext traffic.** `usesCleartextTraffic="true"` stays: panels are plain http and their addresses are typed in
+9. **Cleartext traffic.** `usesCleartextTraffic="true"` stays: panels are plain http and their addresses are typed in
    at run time. Say so in the review notes if asked.
-9. **Layouts.** Every screen is locked to landscape and designed for 10" tablets. For phones, add portrait layouts
+10. **Layouts.** Every screen is locked to landscape and designed for 10" tablets. For phones, add portrait layouts
    (`res/layout-port/`) and drop `screenOrientation`, or limit the listing to tablets.
-10. **Dependencies.** `./gradlew lintRelease` lists newer versions of Media3, RecyclerView, Glide, Gson and the desugaring
+11. **Dependencies.** `./gradlew lintRelease` lists newer versions of Media3, RecyclerView, Glide, Gson and the desugaring
     library. Update them together with step 3.
-11. **Languages.** English is the default and Portuguese is included. To add another, copy `res/values/strings.xml` into
+12. **Languages.** English is the default and Portuguese is included. To add another, copy `res/values/strings.xml` into
     `res/values-<code>/` and translate the text.
 
 ## Documentation and privacy

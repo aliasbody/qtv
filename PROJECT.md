@@ -50,9 +50,9 @@ the user saved" instead.
 | Item | Value (file) |
 |---|---|
 | JDK | 17 (`compileOptions` Java 17) |
-| Android Gradle plugin | 8.5.2 (`build.gradle`) |
-| Gradle | 8.9 (`gradle/wrapper/gradle-wrapper.properties`) |
-| `compileSdk` / `targetSdk` / `minSdk` | 34 / 34 / 26 (`app/build.gradle`) |
+| Android Gradle plugin | 9.2.1 (`build.gradle`) |
+| Gradle | 9.4.1 (`gradle/wrapper/gradle-wrapper.properties`) |
+| `compileSdk` / `targetSdk` / `minSdk` | 36 / 36 / 26 (`app/build.gradle`): Android 16 target, runs from Android 8.0 |
 | `versionCode` / `versionName` | 1 / `1.0` |
 | ABIs | `armeabi-v7a`, `arm64-v8a` only (`ndk.abiFilters`; the FFmpeg decoder is native) |
 | Release build | R8 `minifyEnabled true`, `shrinkResources true`, signed with the **debug** key |
@@ -63,14 +63,14 @@ the user saved" instead.
 
 Dependencies (`app/build.gradle`): `media3-exoplayer`, `media3-exoplayer-hls`, `media3-ui` (all 1.3.1),
 `org.jellyfin.media3:media3-ffmpeg-decoder:1.3.1+2`, `recyclerview 1.3.2`, `glide 4.16.0`, `gson 2.11.0`,
-`junit 4.13.2` (tests). Media3 is held at 1.3.1 to match the newest Jellyfin FFmpeg build usable with
-`compileSdk 34` and AGP 8.5; newer Media3 needs `compileSdk 35` and a newer AGP.
+`junit 4.13.2` (tests). Media3 is held at 1.3.1 to match this Jellyfin FFmpeg build (4 KB-aligned native code; see
+the README's Play checklist on 16 KB pages).
 
 Commands (from `qtv/`):
 
 ```bash
 # with JAVA_HOME pointing at a JDK 17
-./gradlew testReleaseUnitTest lintRelease assembleRelease
+./gradlew testDebugUnitTest lintRelease assembleRelease
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
@@ -609,7 +609,7 @@ extractor interfaces.
 
 ### After any change
 
-Run `./gradlew testReleaseUnitTest lintRelease assembleRelease`, install on a device, and update this file and
+Run `./gradlew testDebugUnitTest lintRelease assembleRelease`, install on a device, and update this file and
 the change log.
 
 ## 12. Known limits and open items
@@ -670,8 +670,8 @@ the change log.
 ### Before a Play Store release
 
 The full checklist is in [README.md → Before publishing on Google Play](README.md#before-publishing-on-google-play).
-In short: a permanent application id and package; own name and icon; `targetSdk 35`+ (AGP 8.7+, Media3 1.5+ with
-the matching FFmpeg build, retest `FourCcFix`); edge-to-edge insets for the main screen and Settings; a real
+In short: a permanent application id and package; own name and icon; `targetSdk` kept at Play's current rule
+(36 now); a 16 KB-aligned FFmpeg build when Play requires it (retest `FourCcFix`); edge-to-edge insets for the main screen and Settings; a real
 upload key and an `.aab`; consider `EncryptedSharedPreferences` for passwords; an IPTV-safe listing and a privacy
 policy; keep cleartext traffic (explain in review); portrait layouts or a tablet-only listing; update the
 dependencies; more languages by copying `strings.xml`.
@@ -689,3 +689,5 @@ Newest last. One line per change: what changed, and which sections of this file 
   neutral channel names. Sections 1, 2, 7, 8, 9, 10 and 12.
 - Parser accepts `title` for the name and a `category_ids` array for the category; `XtreamTest` rewritten around
   the general Xtream Codes API with made-up samples in every panel variant (15 tests). Sections 2 and 4.
+- Targets Android 16 (`compileSdk`/`targetSdk` 36, `minSdk` still 26): Android Gradle plugin 9.2.1, Gradle 9.4.1.
+  Unit tests run as `testDebugUnitTest` (the plugin no longer creates release unit tests). Section 2.

@@ -4,11 +4,11 @@ plugins { id 'com.android.application' }
 
 android {
     namespace 'home.qtv'
-    compileSdk 34
+    compileSdk 36
     defaultConfig {
         applicationId 'home.qtv'
         minSdk 26
-        targetSdk 34
+        targetSdk 36
         versionCode 1
         versionName '1.0'
         // ARM only: the FFmpeg decoder is native code, and x86 builds would only double the APK for emulators.
@@ -32,7 +32,7 @@ android {
 
 dependencies {
     // Media3 1.3.1 to match the newest prebuilt FFmpeg decoder for this setup (org.jellyfin.media3 1.3.1+2);
-    // newer Media3 needs compileSdk 35 and a newer Android Gradle plugin (see README.md, Play Store checklist).
+    // newer Media3 also needs a newer FFmpeg decoder build (see README.md, Play Store checklist, 16 KB pages).
     def media3 = '1.3.1'
     implementation "androidx.media3:media3-exoplayer:$media3"
     implementation "androidx.media3:media3-exoplayer-hls:$media3"
