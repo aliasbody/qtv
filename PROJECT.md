@@ -694,3 +694,5 @@ Newest last. One line per change: what changed, and which sections of this file 
   Unit tests run as `testDebugUnitTest` (the plugin no longer creates release unit tests). Section 2.
 - Edge to edge: new `SystemBars.pad` keeps the main screen, series and Settings clear of the system bars on Android
   15+ (no change on older versions). Section 3.
+- Landscape kept on tablets under Android 16 with the temporary `PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY` opt-out
+  (manifest); portrait layouts are needed before targeting API 37.

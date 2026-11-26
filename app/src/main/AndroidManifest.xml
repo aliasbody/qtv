@@ -32,6 +32,11 @@
         tools:ignore="DiscouragedApi">
         <!-- largeHeap: a big panel's film list is 200,000 entries; parsed, it needs more than the default heap. -->
 
+        <!-- Android 16 ignores screenOrientation on tablets (smallest width 600dp+) for apps targeting API 36, and the
+             layouts are landscape only. This temporary opt-out keeps them landscape; Android 17 removes it, so the
+             screens need portrait layouts before the app targets API 37. -->
+        <property android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY" android:value="true" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"

@@ -80,8 +80,10 @@ The app works as it is; these are what a Play release still needs.
    privacy policy URL is required (the app collects nothing, but it sends the user's login to the server they enter).
 9. **Cleartext traffic.** `usesCleartextTraffic="true"` stays: panels are plain http and their addresses are typed in
    at run time. Say so in the review notes if asked.
-10. **Layouts.** Every screen is locked to landscape and designed for 10" tablets. For phones, add portrait layouts
-   (`res/layout-port/`) and drop `screenOrientation`, or limit the listing to tablets.
+10. **Layouts.** Every screen is landscape and designed for 10" tablets. Android 16 ignores that lock on tablets for apps
+   targeting API 36; the manifest's `PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY` opt-out keeps it for now. Android
+   17 removes the opt-out, so add portrait layouts (`res/layout-port/`) before targeting API 37. For phones, add them
+   too, or limit the listing to tablets.
 11. **Dependencies.** `./gradlew lintRelease` lists newer versions of Media3, RecyclerView, Glide, Gson and the desugaring
     library. Update them together with step 3.
 12. **Languages.** English is the default and Portuguese is included. To add another, copy `res/values/strings.xml` into
