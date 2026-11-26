@@ -1,0 +1,18 @@
+# Build output and local machine paths
+build/
+.gradle/
+.idea/
+*.iml
+local.properties
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Packages and signing keys: build from source
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+secrets.properties

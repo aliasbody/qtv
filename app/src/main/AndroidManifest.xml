@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Q TV: an Xtream Codes player for tablets.
+
+    Permissions: internet for the panel and the streams, network state for ExoPlayer, wake lock to keep playback
+    going with the screen on. Nothing else: no storage, no location, no accounts.
+
+    usesCleartextTraffic: Xtream panels and their streams are almost always plain http, so it must stay on.
+    For the Play Store, note that Google reviews apps that allow cleartext traffic more closely; a
+    network_security_config.xml limiting it to the user's own servers is not possible, as they are typed in at run time.
+
+    screenOrientation: the layouts are designed for a landscape tablet (three columns), so every screen is landscape
+    in either direction. Lint discourages this for phones and foldables; drop it if the layouts ever get a portrait
+    variant.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.Qtv"
+        android:largeHeap="true"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        tools:ignore="DiscouragedApi">
+        <!-- largeHeap: a big panel's film list is 200,000 entries; parsed, it needs more than the default heap. -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            tools:ignore="DiscouragedApi">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- The player handles size changes itself, so playback never restarts when the screen turns. -->
+        <activity
+            android:name=".PlayerActivity"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:theme="@style/Theme.Qtv.Player"
+            tools:ignore="DiscouragedApi" />
+        <activity
+            android:name=".SeriesActivity"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            tools:ignore="DiscouragedApi" />
+        <activity
+            android:name=".SettingsActivity"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            tools:ignore="DiscouragedApi" />
+    </application>
+</manifest>

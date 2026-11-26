@@ -1,0 +1,47 @@
+// Q TV app module. Release builds are shrunk with R8 (proguard-rules.pro keeps the FFmpeg JNI classes) and, for now,
+// signed with the debug key: for the Play Store, create an upload key and a signingConfigs.release (see README.md).
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'home.qtv'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'home.qtv'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        // ARM only: the FFmpeg decoder is native code, and x86 builds would only double the APK for emulators.
+        ndk { abiFilters 'armeabi-v7a', 'arm64-v8a' }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true   // required by the FFmpeg decoder library
+    }
+    lint { abortOnError false }
+}
+
+dependencies {
+    // Media3 1.3.1 to match the newest prebuilt FFmpeg decoder for this setup (org.jellyfin.media3 1.3.1+2);
+    // newer Media3 needs compileSdk 35 and a newer Android Gradle plugin (see README.md, Play Store checklist).
+    def media3 = '1.3.1'
+    implementation "androidx.media3:media3-exoplayer:$media3"
+    implementation "androidx.media3:media3-exoplayer-hls:$media3"
+    implementation "androidx.media3:media3-ui:$media3"
+    // FFmpeg audio decoders (AC3, E-AC3, DTS...) budget devices often lack in their own MediaCodec list.
+    implementation 'org.jellyfin.media3:media3-ffmpeg-decoder:1.3.1+2'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+    testImplementation 'junit:junit:4.13.2'
+}
