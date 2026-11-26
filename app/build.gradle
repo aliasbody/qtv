@@ -1,6 +1,11 @@
-// Q TV app module. Release builds are shrunk with R8 (proguard-rules.pro keeps the FFmpeg JNI classes) and, for now,
-// signed with the debug key: for the Play Store, create an upload key and a signingConfigs.release (see README.md).
+// Q TV app module. Release builds are shrunk with R8 (proguard-rules.pro keeps the FFmpeg JNI classes). They are signed
+// with the upload key described in keystore.properties when that file exists (never committed; see README.md,
+// "Signing a release"), and with this computer's debug key otherwise, so a build for testing needs no setup.
 plugins { id 'com.android.application' }
+
+def keystoreProps = new Properties()
+def keystoreFile = rootProject.file('keystore.properties')
+if (keystoreFile.exists()) keystoreFile.withInputStream { keystoreProps.load(it) }
 
 android {
     namespace 'home.qtv'
@@ -14,12 +19,22 @@ android {
         // ARM only: the FFmpeg decoder is native code, and x86 builds would only double the APK for emulators.
         ndk { abiFilters 'armeabi-v7a', 'arm64-v8a' }
     }
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            release {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.debug
+            signingConfig keystoreFile.exists() ? signingConfigs.release : signingConfigs.debug
         }
     }
     compileOptions {

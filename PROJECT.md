@@ -696,3 +696,5 @@ Newest last. One line per change: what changed, and which sections of this file 
   15+ (no change on older versions). Section 3.
 - Landscape kept on tablets under Android 16 with the temporary `PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY` opt-out
   (manifest); portrait layouts are needed before targeting API 37.
+- Release signing: `app/build.gradle` signs with the upload key named in `keystore.properties` (never committed;
+  `keystore.properties.example` shows the keys) and falls back to the debug key without it. README, "Signing a release".

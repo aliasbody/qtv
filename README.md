@@ -53,6 +53,19 @@ Unit tests (`app/src/test`): `XtreamTest` (addresses, and the JSON variants diff
 - **Privacy.** Stream addresses contain the username and password (that is how Xtream works), so the app never shows
   or logs a full address: errors show only the HTTP code and the host.
 
+## Signing a release
+
+No key is ever in this repository. To build for the Play Store:
+
+1. Create an upload key once, and keep it outside the repository (and backed up):
+   `keytool -genkeypair -keystore ../upload-key.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000`
+2. Copy `keystore.properties.example` to `keystore.properties` and fill in the key's path and passwords. Git ignores
+   that file, and `*.jks` / `*.keystore` files.
+3. `./gradlew bundleRelease` writes `app/build/outputs/bundle/release/app-release.aab`, signed with that key.
+
+Without `keystore.properties`, release builds are signed with the computer's debug key, which is fine for testing
+and for installing with `installRelease`, but Google Play refuses it.
+
 ## Before publishing on Google Play
 
 The app works as it is; these are what a Play release still needs.
@@ -70,9 +83,7 @@ The app works as it is; these are what a Play release still needs.
    interfaces.
 5. **Edge to edge.** Done: from Android 15, apps are drawn under transparent system bars; `SystemBars.pad` keeps the
    main screen, the series screen and Settings clear of them (the player is full screen).
-6. **Signing.** Release builds are signed with the debug key for now (`signingConfig signingConfigs.debug`). Create an
-   upload key, add a `signingConfigs.release` (keystore outside the repository), and enrol in Play App Signing.
-   Upload an `.aab` (`./gradlew bundleRelease`), not the APK.
+6. **Signing.** Ready: see [Signing a release](#signing-a-release). Enrol in Play App Signing and upload the `.aab`.
 7. **Passwords.** Profiles, passwords included, are stored in the app's private preferences (excluded from backups by
    `res/xml/*_rules.xml`). For a public app, consider Jetpack Security (`EncryptedSharedPreferences`).
 8. **Store policy.** Google reviews IPTV players closely. The listing and the app must make clear that the app plays
