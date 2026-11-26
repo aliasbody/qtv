@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Player (PlayerActivity): the video, the back arrow shown with the controls, the channel name banner, the error box. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.media3.ui.PlayerView android:id="@+id/player" android:layout_width="match_parent" android:layout_height="match_parent"
+        app:show_buffering="always" />
+    <!-- Shown and hidden with the controls: tap the video once, then this to leave. -->
+    <ImageButton android:id="@+id/back" android:layout_width="64dp" android:layout_height="64dp"
+        android:layout_gravity="top|start" android:layout_margin="20dp" android:padding="16dp"
+        android:src="@drawable/ic_back" android:scaleType="fitCenter" android:background="@drawable/round_dark"
+        android:contentDescription="@string/back" android:visibility="gone" />
+    <TextView android:id="@+id/osd" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_margin="28dp" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="12dp" android:paddingBottom="12dp"
+        android:background="#CC000000" android:textSize="28sp" android:textStyle="bold" android:visibility="gone" />
+    <TextView android:id="@+id/error" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:padding="28dp" android:gravity="center" android:background="#CC000000"
+        android:textSize="22sp" android:visibility="gone" />
+</FrameLayout>

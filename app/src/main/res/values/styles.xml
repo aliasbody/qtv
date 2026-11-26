@@ -1,0 +1,42 @@
+<!-- Themes and the left menu's button styles (NavBig for the sections, NavSmall for Refresh and Settings). -->
+<resources>
+    <style name="Theme.Qtv" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+    </style>
+    <style name="Theme.Qtv.Player" parent="Theme.Qtv">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+    <!-- Live / Movies / Series: the main choice, big, with an icon. -->
+    <style name="NavBig" parent="Nav">
+        <item name="android:layout_height">92dp</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:drawablePadding">16dp</item>
+        <item name="android:drawableTint">@color/text</item>
+        <item name="android:layout_marginBottom">10dp</item>
+    </style>
+    <!-- Refresh / Settings: smaller, below. -->
+    <style name="NavSmall" parent="Nav">
+        <item name="android:layout_height">54dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:drawablePadding">14dp</item>
+        <item name="android:drawableTint">@color/dim</item>
+    </style>
+    <style name="Nav">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:textSize">21sp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:background">@drawable/row_bg</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+    </style>
+</resources>

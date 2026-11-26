@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One live channel row: logo, channel number, name, favourite star. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="76dp"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:paddingStart="10dp" android:paddingEnd="0dp" android:background="@drawable/row_bg" android:focusable="true" android:clickable="true">
+    <ImageView android:id="@+id/logo" android:layout_width="96dp" android:layout_height="56dp" android:scaleType="fitCenter"
+        android:importantForAccessibility="no" />
+    <TextView android:id="@+id/num" android:layout_width="64dp" android:layout_height="wrap_content"
+        android:gravity="end" android:textSize="16sp" android:textColor="@color/dim" android:paddingStart="0dp" android:paddingEnd="14dp" />
+    <TextView android:id="@+id/name" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:textSize="21sp" android:maxLines="1" android:ellipsize="end" />
+    <ImageView android:id="@+id/star" android:layout_width="64dp" android:layout_height="match_parent"
+        android:padding="20dp" android:contentDescription="@string/favourite" android:background="?android:attr/selectableItemBackgroundBorderless" />
+</LinearLayout>

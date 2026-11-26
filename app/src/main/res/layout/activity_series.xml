@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A series (SeriesActivity): title, seasons on the left, the season's episodes on the right. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="20dp" android:textSize="28sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/seasons" android:layout_width="220dp" android:layout_height="match_parent"
+            android:padding="8dp" android:background="@color/panel" />
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/episodes" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:padding="8dp" android:clipToPadding="false" />
+            <ProgressBar android:id="@+id/progress" android:layout_width="64dp" android:layout_height="64dp" android:layout_gravity="center" />
+            <TextView android:id="@+id/empty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
+                android:padding="32dp" android:textSize="20sp" android:textColor="@color/dim" android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>
