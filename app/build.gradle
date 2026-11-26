@@ -42,7 +42,7 @@ android {
         targetCompatibility JavaVersion.VERSION_17
         coreLibraryDesugaringEnabled true   // required by the FFmpeg decoder library
     }
-    lint { abortOnError false }
+    lint { abortOnError true }   // a lint error fails the build; warnings (newer versions, 16 KB) do not
 }
 
 dependencies {

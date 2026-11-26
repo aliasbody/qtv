@@ -58,7 +58,7 @@ the user saved" instead.
 | Release build | R8 `minifyEnabled true`, `shrinkResources true`, signed with the **debug** key |
 | R8 rules | `app/proguard-rules.pro`: keep `androidx.media3.decoder.ffmpeg.**` (reached by reflection/JNI), `-dontwarn org.jellyfin.**` |
 | Desugaring | `coreLibraryDesugaringEnabled true` with `desug_jdk_libs 2.0.4` (needed by the FFmpeg library) |
-| Lint | `abortOnError false` |
+| Lint | `abortOnError true`: an error fails the build, warnings do not |
 | `gradle.properties` | `-Xmx2g`, `android.useAndroidX=true`, `android.nonTransitiveRClass=true` |
 
 Dependencies (`app/build.gradle`): `media3-exoplayer`, `media3-exoplayer-hls`, `media3-ui` (all 1.3.1),
@@ -702,3 +702,4 @@ Newest last. One line per change: what changed, and which sections of this file 
   `keystore.properties.example` shows the keys) and falls back to the debug key without it. README, "Signing a release".
 - Passwords encrypted with a Keystore key (`Secret`); plain-text ones from older versions are re-saved encrypted on first
   read. Sections 3, 6 and 12.
+- Lint fails the build on errors (`abortOnError true`); there are none, only warnings. Section 2.
