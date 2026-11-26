@@ -18,9 +18,8 @@ import java.util.UUID;
  * Everything the user sets up: servers, profiles, favourites and options, kept in the app's private
  * SharedPreferences ("qtv"). Lists are stored as small JSON arrays.
  *
- * <p>Note for a public release: passwords are stored in plain text inside the app's private storage, which other
- * apps cannot read but a backup or a rooted device can. For the Play Store, consider Jetpack Security
- * (EncryptedSharedPreferences) for the profile list.
+ * <p>Profile passwords are stored encrypted with a key in the Android Keystore ({@link Secret}). A password saved in
+ * plain text by an older version is read as it is and saved again encrypted the first time the profiles are read.
  */
 final class Store {
     /** A server from the list in Settings: a name the user chose and the base address. */
@@ -73,24 +72,32 @@ final class Store {
 
     List<Profile> profiles() {
         List<Profile> out = new ArrayList<>();
+        boolean plain = false;
         try {
             JSONArray a = new JSONArray(prefs.getString("profiles", "[]"));
             for (int i = 0; i < a.length(); i++) {
                 JSONObject o = a.getJSONObject(i);
+                String stored = o.optString("pass");
+                if (!stored.isEmpty() && !Secret.isEncrypted(stored)) plain = true;
                 out.add(new Profile(o.optString("id"), o.optString("name"), o.optString("server"),
-                        o.optString("user"), o.optString("pass")));
+                        o.optString("user"), Secret.decrypt(stored)));
             }
         } catch (JSONException ignored) {
             // As for servers().
         }
+        // Passwords from an older version, still in plain text: save them again, encrypted.
+        if (plain) saveProfiles(out);
         return out;
     }
 
     void saveProfiles(List<Profile> list) {
         JSONArray a = new JSONArray();
         try {
-            for (Profile p : list) a.put(new JSONObject().put("id", p.id).put("name", p.name).put("server", p.server)
-                    .put("user", p.user).put("pass", p.pass));
+            for (Profile p : list) {
+                String pass = Secret.encrypt(p.pass);
+                a.put(new JSONObject().put("id", p.id).put("name", p.name).put("server", p.server)
+                        .put("user", p.user).put("pass", pass != null ? pass : p.pass));   // null: Keystore unusable
+            }
         } catch (JSONException e) { throw new IllegalStateException(e); }
         prefs.edit().putString("profiles", a.toString()).apply();
     }

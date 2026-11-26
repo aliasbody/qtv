@@ -109,6 +109,7 @@ All code is in `app/src/main/java/home/qtv/`, one package, no DI, no ViewModels.
 | `SeriesActivity` | ~140 | One series: seasons left, episodes right. Builds the episode queue for the player. |
 | `PlayerActivity` | ~350 | Full-screen ExoPlayer: queue, zapping, fallbacks (other live format, other servers, reconnects), error box, unsupported-video notice, OSD. |
 | `SettingsActivity` | ~390 | Profiles, servers, options. Built in code (no XML layout), rebuilt after each change. |
+| `Secret` | ~80 | Encrypts and decrypts the profiles' passwords with an AES-GCM key in the Android Keystore; plain-text values from older versions pass through, for migration. |
 | `SystemBars` | ~40 | `pad(root)`: adds the status bar, navigation bar and cutout sizes to a screen's root padding. Needed from Android 15, where apps targeting API 35+ are drawn edge to edge under transparent bars; on older Android the insets are zero and nothing changes. Used by the main screen, the series screen and Settings; the player is full screen. |
 | `FourCcFix` | ~150 | A Media3 `ExtractorsFactory` wrapper that names the codec of `video/x-unknown` tracks (old XviD/DivX MKV rips) from the first frame. |
 
@@ -288,7 +289,7 @@ There is no automatic, timed refresh.
 | Key | Type | Default | Content |
 |---|---|---|---|
 | `servers` | String (JSON array) | `"[]"` | `[{name, url}]`. `url` is already cleaned by `Xtream.base()` when saved from Settings. |
-| `profiles` | String (JSON array) | `"[]"` | `[{id, name, server, user, pass}]`. `server` holds the server **address**, not its name. Password in plain text. |
+| `profiles` | String (JSON array) | `"[]"` | `[{id, name, server, user, pass}]`. `server` holds the server **address**, not its name. `pass` is encrypted (`Secret`: `qtv-enc1:` + base64 of IV and AES-GCM ciphertext, key `qtv_passwords` in the Android Keystore); a value without the prefix is a plain-text password from an older version, read as it is and saved again encrypted by `Store.profiles()`. If the Keystore cannot encrypt, the password is kept as it was, so it is never lost. |
 | `active` | String | `""` | Id of the active profile. `Store.active()` falls back to the first profile, else `null`. |
 | `fav_<profile id>_<kind>` | String set | empty | Favourite keys: `cat:<category id>` and `ch:<item id>` (channel, film or series). |
 | `live_format` | String | `"ts"` | `"ts"` or `"m3u8"`. |
@@ -625,7 +626,8 @@ the change log.
 - The player queue lives in static fields: after the process is killed in the background, the player closes
   instead of resuming.
 - The OSD shows the position in the queue, not the panel's channel number.
-- Passwords are stored in plain text in private prefs (excluded from backups).
+- Passwords are encrypted with a Keystore key; if the Keystore is reset (or the prefs are copied to another device), they
+  read back empty and the user types them again.
 
 ### Things in the code that look wrong (not fixed yet)
 
@@ -673,7 +675,7 @@ the change log.
 The full checklist is in [README.md → Before publishing on Google Play](README.md#before-publishing-on-google-play).
 In short: a permanent application id and package; own name and icon; `targetSdk` kept at Play's current rule
 (36 now); a 16 KB-aligned FFmpeg build when Play requires it (retest `FourCcFix`); edge-to-edge insets for the main screen and Settings; a real
-upload key and an `.aab`; consider `EncryptedSharedPreferences` for passwords; an IPTV-safe listing and a privacy
+upload key and an `.aab`; an IPTV-safe listing and a privacy
 policy; keep cleartext traffic (explain in review); portrait layouts or a tablet-only listing; update the
 dependencies; more languages by copying `strings.xml`.
 
@@ -698,3 +700,5 @@ Newest last. One line per change: what changed, and which sections of this file 
   (manifest); portrait layouts are needed before targeting API 37.
 - Release signing: `app/build.gradle` signs with the upload key named in `keystore.properties` (never committed;
   `keystore.properties.example` shows the keys) and falls back to the debug key without it. README, "Signing a release".
+- Passwords encrypted with a Keystore key (`Secret`); plain-text ones from older versions are re-saved encrypted on first
+  read. Sections 3, 6 and 12.

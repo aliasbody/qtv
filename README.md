@@ -84,8 +84,8 @@ The app works as it is; these are what a Play release still needs.
 5. **Edge to edge.** Done: from Android 15, apps are drawn under transparent system bars; `SystemBars.pad` keeps the
    main screen, the series screen and Settings clear of them (the player is full screen).
 6. **Signing.** Ready: see [Signing a release](#signing-a-release). Enrol in Play App Signing and upload the `.aab`.
-7. **Passwords.** Profiles, passwords included, are stored in the app's private preferences (excluded from backups by
-   `res/xml/*_rules.xml`). For a public app, consider Jetpack Security (`EncryptedSharedPreferences`).
+7. **Passwords.** Done: profile passwords are encrypted with a key in the Android Keystore (`Secret.java`), in the
+   app's private preferences, which are also excluded from backups (`res/xml/*_rules.xml`).
 8. **Store policy.** Google reviews IPTV players closely. The listing and the app must make clear that the app plays
    the user's own subscription and ships no channels, links or servers. Do not include any provider's addresses. A
    privacy policy URL is required (the app collects nothing, but it sends the user's login to the server they enter).
