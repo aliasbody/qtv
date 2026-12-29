@@ -328,6 +328,11 @@ locked to `sensorLandscape` with `configChanges` set, so turning the device does
 (`res/values/colors.xml`): `bg #0E0F13`, `panel #15171D`, `panel2 #1B1E26`, `text #F2F2F5`, `dim #9AA0AE`,
 `accent #3D8BFF`. Rows use `drawable/row_bg` (rounded; blue-grey when selected, grey when pressed or focused).
 
+**Launcher icon** (`mipmap-anydpi-v26/ic_launcher.xml`, adaptive): a white Q around a play symbol (`drawable/ic_fg`,
+inside the safe zone) on blue broadcast waves (`drawable/ic_bg`); `drawable/ic_mono` is the same Q for themed icons.
+**Banner** (`drawable/banner`, 320×180 dp, `android:banner`): the same design as wide artwork for launchers with 16:9
+tiles, without text, as launchers name the tile. All are vectors with gradients.
+
 ### Main screen: `MainActivity`, `layout/activity_main.xml`
 
 Three columns, left to right:
@@ -703,3 +708,5 @@ Newest last. One line per change: what changed, and which sections of this file 
 - Passwords encrypted with a Keystore key (`Secret`); plain-text ones from older versions are re-saved encrypted on first
   read. Sections 3, 6 and 12.
 - Lint fails the build on errors (`abortOnError true`); there are none, only warnings. Section 2.
+- New launcher icon (a Q around a play symbol) and a 16:9 `banner` that fills a launcher's wide tile. New drawables
+  `ic_bg`, `ic_mono` and `banner`, `ic_fg` redrawn. Section 7.

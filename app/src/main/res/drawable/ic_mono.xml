@@ -1,0 +1,7 @@
+<!-- Android 13+ themed icon: the same Q, drawn in the wallpaper's colours. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="6.25" android:pathData="M31.12,53a21.88,21.88 0 1,0 43.75,0a21.88,21.88 0 1,0 -43.75,0z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="6.25" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M65.37,65.37L74.57,74.57" />
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FFFFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M47.8,44L63.4,53L47.8,62z" />
+</vector>

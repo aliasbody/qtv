@@ -73,7 +73,7 @@ The app works as it is; these are what a Play release still needs.
 1. **Application id.** `home.qtv` is a placeholder. Choose a permanent reverse-domain id you own (for example
    `com.yourname.qtv`), set it as `applicationId` and `namespace` in `app/build.gradle`, and rename the Java package to
    match. It can never change after the first upload.
-2. **Name and icon.** "Q TV" and the placeholder icon (`res/drawable/ic_fg.xml` on `@color/accent`) should become
+2. **Name and icon.** "Q TV" and the icon (`res/drawable/ic_fg.xml`, `ic_bg.xml`, `ic_mono.xml` and `banner.xml`) should become
    your own. Check that the name does not collide with an existing app or trademark.
 3. **Target SDK.** Done: `targetSdk 36` (Android 16, Play's rule for new apps and updates since August 2026), still
    running from Android 8.0 (`minSdk 26`). Google raises the rule every year; check it before each release.

@@ -1,4 +1,4 @@
-<!-- The app's dark palette. text/dim for the two text levels; accent for actions and the launcher icon. -->
+<!-- The app's dark palette. text/dim for the two text levels; accent for actions. -->
 <resources>
     <color name="bg">#FF0E0F13</color>
     <color name="panel">#FF15171D</color>
