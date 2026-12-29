@@ -83,7 +83,7 @@ The release APK is about 4 MB, mostly the FFmpeg native libraries.
 | `XtreamTest` (15 tests) | The Xtream Codes API in general, not one provider: every sample is made up and comes in the variants different panels send. `base()` cleaning of pasted addresses; `api()` and `streamUrl()` shapes, defaults and URL encoding; categories with numeric or string ids, null names, missing ids, empty or non-list answers; live items with loose types (`null`, `false`, `3.0`, numbers as strings); films keeping `container_extension`; series using `series_id` and `cover`; newer panels' `category_ids` array and `title`; episodes keyed by season, as an array of seasons, with an episode's own `season`, `info` as an empty array, and no episodes; the login answer with numbers or strings, `exp_date` null, missing formats, `auth` as 1, "1" or true, and refused or odd answers. |
 | `FourCcFixTest` (2 tests) | `FourCcFix.detect()`: an XviD keyframe is MPEG-4 Part 2 with its header as codec data; MPEG-2, H.264 and a header-less MPEG-4 picture; unknown bytes give `null`. |
 
-All 9 pass. Only `Xtream` and `FourCcFix.detect()` are unit-tested; the activities, `Catalog`
+All 17 pass. Only `Xtream` and `FourCcFix.detect()` are unit-tested; the activities, `Catalog`
 and `Store` are not.
 
 ### Privacy and secrets
@@ -710,3 +710,5 @@ Newest last. One line per change: what changed, and which sections of this file 
 - Lint fails the build on errors (`abortOnError true`); there are none, only warnings. Section 2.
 - New launcher icon (a Q around a play symbol) and a 16:9 `banner` that fills a launcher's wide tile. New drawables
   `ic_bg`, `ic_mono` and `banner`, `ic_fg` redrawn. Section 7.
+- Docs checked against the code: README names the right SDK platform (36) and lists `Secret` and `SystemBars`; test
+  count; the git workflow is in AGENTS.md. Section 2.

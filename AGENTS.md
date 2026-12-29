@@ -53,3 +53,5 @@ whether to switch it off when you are done.
   written in code, tests or docs; examples use `example.com` and `192.0.2.10`.
 - Commit messages are short and plain; use an `area:` prefix only when it helps. No co-author or AI attribution
   lines.
+- Git: commits go directly on `master`, only when the owner asks, and the owner pushes. Once commits are approved, every
+  later change is a new commit on top (no amending, rebasing or force-pushing).

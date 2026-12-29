@@ -17,7 +17,7 @@ your agreement. [AGENTS.md](AGENTS.md) has the exact steps, if you prefer to run
 
 ## Build by hand
 
-Requirements: JDK 17 and the Android SDK (platform 34, build-tools 34+).
+Requirements: JDK 17 and the Android SDK (platform 36, build-tools 36+).
 
 ```bash
 ./gradlew testDebugUnitTest lintRelease installRelease
@@ -32,11 +32,13 @@ The APK is about 4 MB, mostly the FFmpeg audio and video decoders for 32- and 64
 | `Xtream.java` | The Xtream Codes API: addresses (`player_api.php`, `/live/`, `/movie/`, `/series/`), downloads, login with User-Agent fallback, and streaming JSON parsers for very large lists. No Android code, so it is unit-tested on the JVM. Throws typed errors (`HttpStatus`, `NotJson`, `LoginRefused`, `NoAgentAccepted`). |
 | `Catalog.java` | One section of one profile (categories + items), kept in memory and in a disk cache; `Refresh` downloads it again. Also the series episode lists. All on background threads. |
 | `Store.java` | Servers, profiles, favourites and options in SharedPreferences. |
+| `Secret.java` | Encrypts the saved passwords with a key in the Android Keystore. |
 | `Errors.java` | Turns any error into a sentence in the user's language. The only place error wording lives. |
 | `MainActivity.java` | The three-column main screen: menu, categories, items (channel list or poster grid), search, favourites. |
 | `SeriesActivity.java` | Seasons and episodes of one series. |
 | `PlayerActivity.java` | Media3/ExoPlayer: queue and channel zapping (vertical swipe), back arrow with the controls, fallbacks (other live format → other saved servers → reconnects), clear error messages without ever showing the login, a notice for video formats the device cannot decode. |
 | `FourCcFix.java` | Old XviD/DivX rips in MKV ("VFW FourCC") would play as sound over a black screen: it recognises the codec from the first frame. It only touches tracks Media3 labels `video/x-unknown`; everything else passes through unchanged. |
+| `SystemBars.java` | Keeps the screens clear of the system bars on Android 15 and later. |
 | `res/values/strings.xml` | Every text, in English; `res/values-pt/` is the Portuguese translation. |
 
 Unit tests (`app/src/test`): `XtreamTest` (addresses, and the JSON variants different Xtream Codes panels send, login included) and `FourCcFixTest`
